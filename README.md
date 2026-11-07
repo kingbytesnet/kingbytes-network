@@ -43,6 +43,13 @@ npm run build      # genera dist/
 npm run preview    # sirve el build
 ```
 
+## Despliegue
+
+- **Producción:** https://kingbytesnet.github.io/kingbytes-network/
+- Repo: https://github.com/kingbytesnet/kingbytes-network
+- GitHub Pages con deploy automático vía Actions (`.github/workflows/deploy.yml`):
+  cada `git push` a `main` rebuilda y publica solo.
+
 ## Pendientes antes de publicar
 
 - [x] Número de WhatsApp configurado: `+57 315 1361062` → `https://wa.me/573151361062`.
