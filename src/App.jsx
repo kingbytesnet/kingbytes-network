@@ -1,0 +1,37 @@
+import Header from './components/Header.jsx'
+import Hero from './components/Hero.jsx'
+import {
+  Stats,
+  Problem,
+  Features,
+  HowItWorks,
+  Comparison,
+  Niches,
+  Pricing,
+  Guarantee,
+  Faq,
+  FinalCta,
+} from './components/Sections.jsx'
+import Footer from './components/Footer.jsx'
+
+export default function App() {
+  return (
+    <>
+      <Header />
+      <main>
+        <Hero />
+        <Stats />
+        <Problem />
+        <Features />
+        <HowItWorks />
+        <Comparison />
+        <Niches />
+        <Pricing />
+        <Guarantee />
+        <Faq />
+        <FinalCta />
+      </main>
+      <Footer />
+    </>
+  )
+}
