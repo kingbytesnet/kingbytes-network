@@ -4,7 +4,10 @@ import {
   Stats,
   Problem,
   Features,
+  Demo,
   HowItWorks,
+  Stack,
+  Report,
   Comparison,
   Niches,
   Pricing,
@@ -23,7 +26,10 @@ export default function App() {
         <Stats />
         <Problem />
         <Features />
+        <Demo />
         <HowItWorks />
+        <Stack />
+        <Report />
         <Comparison />
         <Niches />
         <Pricing />

@@ -1,30 +1,37 @@
+import { useState } from 'react'
 import {
   STATS,
   PROBLEMS,
   FEATURES,
+  DEMOS,
   STEPS,
+  STACK,
+  REPORT,
   COMPARE_COLS,
   COMPARE_ROWS,
   NICHES,
   PLANS,
+  SETUP_NOTE,
   FAQS,
   WHATSAPP_URL,
 } from '../data.js'
-import { SectionHead } from './ui.jsx'
+import { SectionHead, Reveal, CountUp } from './ui.jsx'
+import Icon from '../icons.jsx'
 
 export function Stats() {
   return (
     <section className="stats">
       <div className="container">
-        {STATS.map((s, i) => (
-          <div className="stat" key={i}>
-            <div className="big num">
-              {s.value}
-              {s.unit ? <em>{s.unit}</em> : null}
+        <Reveal stagger className="stats-grid">
+          {STATS.map((s, i) => (
+            <div className="stat" key={i}>
+              <div className="big">
+                <CountUp value={s.value} prefix={s.prefix} suffix={s.suffix} />
+              </div>
+              <div className="label">{s.label}</div>
             </div>
-            <div className="label">{s.label}</div>
-          </div>
-        ))}
+          ))}
+        </Reveal>
       </div>
     </section>
   )
@@ -39,7 +46,7 @@ export function Problem() {
           title="¿Cuánto te cuesta no responder a tiempo?"
           lede="Cada minuto sin respuesta es un paciente que se va con la competencia."
         />
-        <div className="problem-grid">
+        <Reveal stagger className="problem-grid">
           {PROBLEMS.map((p) => (
             <div className="problem-card" key={p.title}>
               <div className="icon">{p.icon}</div>
@@ -47,7 +54,7 @@ export function Problem() {
               <p>{p.text}</p>
             </div>
           ))}
-        </div>
+        </Reveal>
       </div>
     </section>
   )
@@ -62,17 +69,63 @@ export function Features() {
           title="Qué hace tu empleado digital"
           lede="Humano en el loop: responde solo lo cotidiano y te escala lo que de verdad necesita una persona."
         />
-        <div className="features-grid">
-          {FEATURES.map((f, i) => (
+        <Reveal stagger className="features-grid">
+          {FEATURES.map((f) => (
             <div className="feature" key={f.title}>
-              <div className="num-badge">{i + 1}</div>
-              <div>
-                <h3>{f.title}</h3>
-                <p>{f.text}</p>
+              <div className="feature__icon">
+                <Icon name={f.icon} size={22} />
               </div>
+              <h3>{f.title}</h3>
+              <p>{f.text}</p>
             </div>
           ))}
+        </Reveal>
+      </div>
+    </section>
+  )
+}
+
+export function Demo() {
+  const [active, setActive] = useState(DEMOS[0].id)
+  const demo = DEMOS.find((d) => d.id === active)
+
+  return (
+    <section className="section demo" id="producto">
+      <div className="container">
+        <SectionHead
+          eyebrow="Producto en acción"
+          title="Mirá lo que hace en vivo"
+          lede="Tres escenarios reales. Ni una línea de código que instalar de tu lado."
+        />
+        <div className="demo-tabs" role="tablist" aria-label="Escenarios del producto">
+          {DEMOS.map((d) => (
+            <button
+              key={d.id}
+              type="button"
+              role="tab"
+              aria-selected={active === d.id}
+              className={'demo-tab' + (active === d.id ? ' is-active' : '')}
+              onClick={() => setActive(d.id)}
+            >
+              <Icon name={d.id === 'agendar' ? 'calendarCheck' : d.id === 'reactivar' ? 'heart' : 'clock'} size={18} />
+              {d.label}
+            </button>
+          ))}
         </div>
+
+        <Reveal className="demo-panel">
+          <div className="demo-panel__head">
+            <span className="demo-panel__title">{demo.title}</span>
+          </div>
+          <div className="chat" key={active}>
+            {demo.steps.map((m, i) => (
+              <div className={'msg ' + (m.who === 'user' ? 'msg--in' : 'msg--out')} key={i}>
+                {m.who === 'bot' && <span className="meta">🤖 Empleado digital</span>}
+                {m.text}
+              </div>
+            ))}
+          </div>
+        </Reveal>
       </div>
     </section>
   )
@@ -80,14 +133,14 @@ export function Features() {
 
 export function HowItWorks() {
   return (
-    <section className="section" id="como-funciona">
+    <section className="section section--alt" id="como-funciona">
       <div className="container">
         <SectionHead
           eyebrow="Simple, sin fricción"
           title="Cómo arrancamos"
           lede="Sin que instales nada ni aprendas tecnología. En menos de una semana está funcionando."
         />
-        <div className="steps">
+        <Reveal stagger className="steps">
           {STEPS.map((s) => (
             <div className="step" key={s.step}>
               <div className="step-num">{s.step}</div>
@@ -95,7 +148,61 @@ export function HowItWorks() {
               <p>{s.text}</p>
             </div>
           ))}
-        </div>
+        </Reveal>
+      </div>
+    </section>
+  )
+}
+
+export function Stack() {
+  return (
+    <section className="section">
+      <div className="container">
+        <SectionHead
+          eyebrow="Tecnología confiable"
+          title="Orquestamos herramientas líderes"
+          lede="Sin código propio. Conectamos lo mejor de cada pieza para que sea robusto y barato de operar."
+        />
+        <Reveal stagger className="stack-grid">
+          {STACK.map((t) => (
+            <div className="stack-item" key={t.name}>
+              <div className="stack-item__icon">
+                <Icon name={t.icon} size={22} />
+              </div>
+              <h3>{t.name}</h3>
+              <p>{t.desc}</p>
+            </div>
+          ))}
+        </Reveal>
+      </div>
+    </section>
+  )
+}
+
+export function Report() {
+  return (
+    <section className="section section--alt report">
+      <div className="container">
+        <SectionHead
+          eyebrow="Resultados medibles"
+          title="Números que podés tocar"
+          lede="Cada semana te mando un reporte con lo que tu empleado digital recuperó y ahorró."
+        />
+        <Reveal className="report-card">
+          <div className="report-card__head">
+            <span>Reporte semanal — tu consultorio</span>
+            <span className="report-card__week">Semana 16–22 nov</span>
+          </div>
+          <div className="report-grid">
+            {REPORT.map((r) => (
+              <div className="report-item" key={r.label}>
+                <div className="report-item__value">{r.value}</div>
+                <div className="report-item__label">{r.label}</div>
+                <div className="report-item__hint">{r.hint}</div>
+              </div>
+            ))}
+          </div>
+        </Reveal>
       </div>
     </section>
   )
@@ -105,30 +212,32 @@ const VAL_MAP = { yes: '✓', no: '✕' }
 
 export function Comparison() {
   return (
-    <section className="section section--alt">
+    <section className="section">
       <div className="container">
         <SectionHead
           eyebrow="Por qué Kingbytes"
           title="Comparado con las alternativas"
           lede="No vendemos 'IA mágica'. Vendemos resultados medibles."
         />
-        <table className="compare">
-          <thead>
-            <tr>
-              {COMPARE_COLS.map((c) => <th key={c}>{c}</th>)}
-            </tr>
-          </thead>
-          <tbody>
-            {COMPARE_ROWS.map((row) => (
-              <tr key={row.name} className={row.highlight ? 'highlight' : ''}>
-                <td>{row.name}</td>
-                {row.vals.map((v, i) => (
-                  <td key={i} className={v}>{VAL_MAP[v]}</td>
-                ))}
+        <Reveal className="compare-wrap">
+          <table className="compare">
+            <thead>
+              <tr>
+                {COMPARE_COLS.map((c) => <th key={c}>{c}</th>)}
               </tr>
-            ))}
-          </tbody>
-        </table>
+            </thead>
+            <tbody>
+              {COMPARE_ROWS.map((row) => (
+                <tr key={row.name} className={row.highlight ? 'highlight' : ''}>
+                  <td>{row.name}</td>
+                  {row.vals.map((v, i) => (
+                    <td key={i} className={v}>{VAL_MAP[v]}</td>
+                  ))}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </Reveal>
       </div>
     </section>
   )
@@ -136,14 +245,14 @@ export function Comparison() {
 
 export function Niches() {
   return (
-    <section className="section">
+    <section className="section section--alt">
       <div className="container">
         <SectionHead
           eyebrow="Para quién"
           title="Hecho para tu tipo de negocio"
           lede="Empezamos con un nicho y lo dominamos antes de pasar al siguiente."
         />
-        <div className="niches">
+        <Reveal stagger className="niches">
           {NICHES.map((n) => (
             <div className="niche" key={n.title}>
               <span className={'tag tag--' + n.tagType}>{n.tag}</span>
@@ -151,7 +260,7 @@ export function Niches() {
               <p>{n.text}</p>
             </div>
           ))}
-        </div>
+        </Reveal>
       </div>
     </section>
   )
@@ -159,14 +268,14 @@ export function Niches() {
 
 export function Pricing() {
   return (
-    <section className="section section--alt" id="planes">
+    <section className="section" id="planes">
       <div className="container">
         <SectionHead
           eyebrow="Planes"
           title="Elegí tu plan"
-          lede="Setup único para dejarlo andando. Luego una cuota mensual. Contrato anual: -10% desde el día 1."
+          lede="Setup único para dejarlo andando. Luego una cuota mensual. Contrato anual: −10% desde el día 1."
         />
-        <div className="pricing">
+        <Reveal stagger className="pricing">
           {PLANS.map((p) => (
             <div className={'plan' + (p.featured ? ' plan--featured' : '')} key={p.name}>
               {p.featured && <span className="plan__flag">Más elegido</span>}
@@ -186,8 +295,8 @@ export function Pricing() {
               </a>
             </div>
           ))}
-        </div>
-        <p className="setup-note">Setup único de $200–500 según el tamaño de tu consultorio. Precios en USD.</p>
+        </Reveal>
+        <p className="setup-note">{SETUP_NOTE}</p>
       </div>
     </section>
   )
@@ -197,7 +306,7 @@ export function Guarantee() {
   return (
     <section className="section guarantee">
       <div className="container">
-        <div className="inner">
+        <Reveal className="inner">
           <h2>Si no te rinde, no me pagás el mes siguiente</h2>
           <p>
             Si en el primer mes no recuperás al menos una cantidad de pacientes que acordamos
@@ -206,7 +315,7 @@ export function Guarantee() {
           <a className="btn btn--whatsapp" href={WHATSAPP_URL} target="_blank" rel="noopener">
             Quiero la demo de 10 min
           </a>
-        </div>
+        </Reveal>
       </div>
     </section>
   )
@@ -217,14 +326,14 @@ export function Faq() {
     <section className="section" id="faq">
       <div className="container">
         <SectionHead eyebrow="Preguntas frecuentes" title="Antes de que preguntes" />
-        <div className="faq">
+        <Reveal className="faq">
           {FAQS.map((f) => (
             <details key={f.q}>
               <summary>{f.q}</summary>
               <div className="faq-body">{f.a}</div>
             </details>
           ))}
-        </div>
+        </Reveal>
       </div>
     </section>
   )
@@ -234,15 +343,17 @@ export function FinalCta() {
   return (
     <section className="section section--alt final-cta" id="demo">
       <div className="container">
-        <span className="eyebrow">Empecemos</span>
-        <h2>Tu paciente te escribió hace 2 minutos.<br />¿Ya le respondiste?</h2>
-        <p className="lede">En 10 minutos te muestro cómo tu empleado digital lo atiende solo.</p>
-        <a className="btn btn--primary" href={WHATSAPP_URL} target="_blank" rel="noopener">
-          Ver demo de 10 min
-        </a>
-        <a className="btn btn--ghost" href={WHATSAPP_URL} target="_blank" rel="noopener">
-          O escribime por WhatsApp
-        </a>
+        <Reveal>
+          <span className="eyebrow">Empecemos</span>
+          <h2>Tu paciente te escribió hace 2 minutos.<br />¿Ya le respondiste?</h2>
+          <p className="lede">En 10 minutos te muestro cómo tu empleado digital lo atiende solo.</p>
+          <a className="btn btn--primary" href={WHATSAPP_URL} target="_blank" rel="noopener">
+            Ver demo de 10 min
+          </a>
+          <a className="btn btn--ghost" href={WHATSAPP_URL} target="_blank" rel="noopener">
+            O escribime por WhatsApp
+          </a>
+        </Reveal>
       </div>
     </section>
   )

@@ -54,7 +54,7 @@ Landing de 1 página de **Kingbytes Network** (mensaje central: *"Tu empleado di
 | Dato | Valor | Estado |
 |---|---|---|
 | WhatsApp | `+57 315 1361062` → `https://wa.me/573151361062` | ✅ real |
-| Email | `hola@kingbytes.network` | ⏳ placeholder |
+| Email | `contact.kingbytesnet@gmail.com` | ✅ real |
 | Instagram | `@kingbytesnet` | ✅ real |
 | X | `@kingbytesnet` | ✅ real |
 | TikTok | `@kingbytesnet` | ✅ real |
@@ -86,7 +86,7 @@ git push         # trigger deploy automático
 
 ## 9. Pendientes (antes de compartir ampliamente)
 
-- [ ] Definir email real (hoy `hola@kingbytes.network` es placeholder).
+- [x] Email real: `contact.kingbytesnet@gmail.com`.
 - [ ] Métricas reales de los 3–5 pilotos en la sección stats / garantía (hoy son ilustrativas: `<5 min`, `-80% no-shows`, etc.).
 - [ ] Testimonios de clientes (cuando haya permiso).
 - [ ] (Opcional, futuro) Dominio propio `kingbytes.network` vía Cloudflare (~$12/año).
