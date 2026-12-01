@@ -14,11 +14,11 @@ export default function Hero() {
           </h1>
           <p className="lede">
             Responda a sus pacientes en segundos, agende citas y atienda a quienes le escriben fuera
-            de horario, por una fracción de lo que cuesta una recepcionista.
+            de horario, con respuestas claras y un traspaso a su equipo cuando hace falta.
           </p>
           <div className="hero__cta">
             <a className="btn btn--primary" href="#producto">
-              Ver la demo en vivo
+              Ver conversación de ejemplo
             </a>
             <a className="btn btn--whatsapp" href={WHATSAPP_URL} target="_blank" rel="noopener">
               <Icon name="whatsapp" size={17} />
