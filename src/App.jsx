@@ -22,7 +22,7 @@ export default function App() {
   return (
     <>
       <Header />
-      <main>
+      <main id="contenido" tabIndex={-1}>
         <Hero />
         <Stats />
         <Problem />

@@ -91,6 +91,20 @@ export function Demo() {
   const [active, setActive] = useState(DEMOS[0].id)
   const demo = DEMOS.find((d) => d.id === active)
 
+  // Navegación por teclado del patrón WAI-ARIA tabs: flechas, Inicio y Fin.
+  const onTabKeyDown = (e) => {
+    const i = DEMOS.findIndex((d) => d.id === active)
+    let next = null
+    if (e.key === 'ArrowRight') next = (i + 1) % DEMOS.length
+    else if (e.key === 'ArrowLeft') next = (i - 1 + DEMOS.length) % DEMOS.length
+    else if (e.key === 'Home') next = 0
+    else if (e.key === 'End') next = DEMOS.length - 1
+    if (next === null) return
+    e.preventDefault()
+    setActive(DEMOS[next].id)
+    document.getElementById('tab-' + DEMOS[next].id)?.focus()
+  }
+
   return (
     <section className="section demo" id="producto">
       <div className="container">
@@ -99,13 +113,16 @@ export function Demo() {
           title="Vea cómo atiende"
           lede="Tres conversaciones de ejemplo. Nada que instalar de su lado."
         />
-        <div className="demo-tabs" role="tablist" aria-label="Escenarios del producto">
+        <div className="demo-tabs" role="tablist" aria-label="Escenarios del producto" onKeyDown={onTabKeyDown}>
           {DEMOS.map((d) => (
             <button
               key={d.id}
               type="button"
               role="tab"
+              id={'tab-' + d.id}
               aria-selected={active === d.id}
+              aria-controls={'panel-' + d.id}
+              tabIndex={active === d.id ? 0 : -1}
               className={'demo-tab' + (active === d.id ? ' is-active' : '')}
               onClick={() => setActive(d.id)}
             >
@@ -117,6 +134,7 @@ export function Demo() {
         </div>
 
         <Reveal className="demo-panel">
+          <div role="tabpanel" id={'panel-' + demo.id} aria-labelledby={'tab-' + demo.id} tabIndex={0}>
           <div className="demo-panel__head">
             <span className="demo-panel__title">{demo.title}</span>
             {demo.soon && <SoonBadge version={demo.soon} />}
@@ -129,6 +147,7 @@ export function Demo() {
                 {m.text}
               </div>
             ))}
+          </div>
           </div>
         </Reveal>
       </div>
@@ -228,15 +247,15 @@ export function Comparison() {
           <table className="compare">
             <thead>
               <tr>
-                {COMPARE_COLS.map((c) => <th key={c}>{c}</th>)}
+                {COMPARE_COLS.map((c) => <th scope="col" key={c}>{c}</th>)}
               </tr>
             </thead>
             <tbody>
               {COMPARE_ROWS.map((row) => (
                 <tr key={row.name} className={row.highlight ? 'highlight' : ''}>
-                  <td>{row.name}</td>
+                  <th scope="row">{row.name}</th>
                   {row.vals.map((v, i) => (
-                    <td key={i} className={v}>{VAL_MAP[v]}</td>
+                    <td key={i} className={v} aria-label={v === 'yes' ? 'Sí' : 'No'}>{VAL_MAP[v]}</td>
                   ))}
                 </tr>
               ))}

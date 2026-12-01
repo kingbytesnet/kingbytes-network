@@ -10,7 +10,7 @@ ReactDOM.createRoot(document.getElementById('root')).render(
   <React.StrictMode>
     <ThemeProvider>
       <Header base="./" />
-      <main>
+      <main id="contenido" tabIndex={-1}>
         <Privacy />
       </main>
       <Footer base="./" />

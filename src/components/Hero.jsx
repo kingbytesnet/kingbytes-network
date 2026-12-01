@@ -10,7 +10,7 @@ export default function Hero() {
         <div className="hero__copy">
           <span className="eyebrow">Empleado digital para clínicas en Colombia</span>
           <h1>
-            Su empleado digital que <span className="grad">no duerme</span>.
+            Su empleado digital que <span className="accent">no duerme</span>.
           </h1>
           <p className="lede">
             Responda a sus pacientes en segundos, agende citas y atienda a quienes le escriben fuera
