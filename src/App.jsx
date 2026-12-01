@@ -10,6 +10,7 @@ import {
   Report,
   Comparison,
   Niches,
+  Pilot,
   Pricing,
   Guarantee,
   Faq,
@@ -32,6 +33,7 @@ export default function App() {
         <Report />
         <Comparison />
         <Niches />
+        <Pilot />
         <Pricing />
         <Guarantee />
         <Faq />

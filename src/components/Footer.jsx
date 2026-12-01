@@ -53,13 +53,13 @@ export default function Footer({ base = '' }) {
         <div className="footer-brand">
           <Logo variant="imagotipo" height={52} />
           <p>
-            Tu empleado digital que no duerme. IA aplicada a PYMES locales: responde, agenda y
-            recupera clientes.
+            Su empleado digital que no duerme. IA aplicada a clínicas en Colombia: responde,
+            agenda y da seguimiento a sus pacientes.
           </p>
         </div>
 
         <div className="footer-col">
-          <h4>Explorá</h4>
+          <h4>Explore</h4>
           <ul>
             <li><a href={base + '#problema'}>El problema</a></li>
             <li><a href={base + '#como-funciona'}>Cómo funciona</a></li>
@@ -70,7 +70,7 @@ export default function Footer({ base = '' }) {
         </div>
 
         <div className="footer-col">
-          <h4>Seguinos</h4>
+          <h4>Síganos</h4>
           <div className="socials">
             {SOCIALS.map((s) => {
               const Icon = ICONS[s.icon]

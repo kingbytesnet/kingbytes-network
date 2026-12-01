@@ -105,3 +105,11 @@ export function PrivacyNote({ className = '' }) {
     </p>
   )
 }
+
+export function SoonBadge({ version }) {
+  return (
+    <span className="soon-badge">
+      Próximamente{version ? ' (' + version + ')' : ''}
+    </span>
+  )
+}

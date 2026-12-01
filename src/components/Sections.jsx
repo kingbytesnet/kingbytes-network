@@ -12,10 +12,12 @@ import {
   NICHES,
   PLANS,
   SETUP_NOTE,
+  PILOT,
+  GUARANTEE_THRESHOLDS,
   FAQS,
   WHATSAPP_URL,
 } from '../data.js'
-import { SectionHead, Reveal, CountUp, PrivacyNote } from './ui.jsx'
+import { SectionHead, Reveal, CountUp, PrivacyNote, SoonBadge } from './ui.jsx'
 import Icon from '../icons.jsx'
 
 export function Stats() {
@@ -43,8 +45,8 @@ export function Problem() {
       <div className="container">
         <SectionHead
           eyebrow="El problema"
-          title="¿Cuánto te cuesta no responder a tiempo?"
-          lede="Cada minuto sin respuesta es un paciente que se va con la competencia."
+          title="¿Cuánto le cuesta no responder a tiempo?"
+          lede="Cada minuto sin respuesta es un paciente que puede irse con la competencia."
         />
         <Reveal stagger className="problem-grid">
           {PROBLEMS.map((p) => (
@@ -66,8 +68,8 @@ export function Features() {
       <div className="container">
         <SectionHead
           eyebrow="La solución"
-          title="Qué hace tu empleado digital"
-          lede="Humano en el loop: responde solo lo cotidiano y te escala lo que de verdad necesita una persona."
+          title="Qué hace su empleado digital"
+          lede="Una persona siempre al mando: el asistente responde lo cotidiano y le escala lo que de verdad necesita a alguien de su equipo."
         />
         <Reveal stagger className="features-grid">
           {FEATURES.map((f) => (
@@ -75,7 +77,7 @@ export function Features() {
               <div className="feature__icon">
                 <Icon name={f.icon} size={22} />
               </div>
-              <h3>{f.title}</h3>
+              <h3>{f.title}{f.soon && <SoonBadge version={f.soon} />}</h3>
               <p>{f.text}</p>
             </div>
           ))}
@@ -94,8 +96,8 @@ export function Demo() {
       <div className="container">
         <SectionHead
           eyebrow="Producto en acción"
-          title="Mirá lo que hace en vivo"
-          lede="Tres escenarios reales. Ni una línea de código que instalar de tu lado."
+          title="Vea cómo atiende"
+          lede="Tres conversaciones de ejemplo. Nada que instalar de su lado."
         />
         <div className="demo-tabs" role="tablist" aria-label="Escenarios del producto">
           {DEMOS.map((d) => (
@@ -109,6 +111,7 @@ export function Demo() {
             >
               <Icon name={d.id === 'agendar' ? 'calendarCheck' : d.id === 'reactivar' ? 'heart' : 'clock'} size={18} />
               {d.label}
+              {d.soon && <SoonBadge />}
             </button>
           ))}
         </div>
@@ -116,6 +119,8 @@ export function Demo() {
         <Reveal className="demo-panel">
           <div className="demo-panel__head">
             <span className="demo-panel__title">{demo.title}</span>
+            {demo.soon && <SoonBadge version={demo.soon} />}
+            <span className="demo-panel__example">Conversación de ejemplo</span>
           </div>
           <div className="chat" key={active}>
             {demo.steps.map((m, i) => (
@@ -138,7 +143,7 @@ export function HowItWorks() {
         <SectionHead
           eyebrow="Simple, sin fricción"
           title="Cómo arrancamos"
-          lede="Sin que instales nada ni aprendas tecnología. En menos de una semana está funcionando."
+          lede="Sin que instale nada ni aprenda tecnología. La configuración inicial toma menos de 2 días."
         />
         <Reveal stagger className="steps">
           {STEPS.map((s) => (
@@ -161,7 +166,7 @@ export function Stack() {
         <SectionHead
           eyebrow="Tecnología confiable"
           title="Orquestamos herramientas líderes"
-          lede="Sin código propio. Conectamos lo mejor de cada pieza para que sea robusto y barato de operar."
+          lede="Conectamos herramientas probadas para que el servicio sea robusto y económico de operar."
         />
         <Reveal stagger className="stack-grid">
           {STACK.map((t) => (
@@ -185,13 +190,13 @@ export function Report() {
       <div className="container">
         <SectionHead
           eyebrow="Resultados medibles"
-          title="Números que podés tocar"
-          lede="Cada semana te mando un reporte con lo que tu empleado digital recuperó y ahorró."
+          title="Cifras que usted puede verificar"
+          lede="Levantamos su línea base 7 días antes y medimos con los números de su clínica. Lo que ve abajo es solo un ejemplo del formato."
         />
         <Reveal className="report-card">
           <div className="report-card__head">
-            <span>Reporte semanal — tu consultorio</span>
-            <span className="report-card__week">Semana 16–22 nov</span>
+            <span>Ejemplo ilustrativo — no son resultados reales</span>
+            <span className="report-card__week">Reporte semanal: próximamente (v1.1)</span>
           </div>
           <div className="report-grid">
             {REPORT.map((r) => (
@@ -217,7 +222,7 @@ export function Comparison() {
         <SectionHead
           eyebrow="Por qué Kingbytes"
           title="Comparado con las alternativas"
-          lede="No vendemos 'IA mágica'. Vendemos resultados medibles."
+          lede="No vendemos 'IA mágica'. Vendemos resultados que se pueden medir."
         />
         <Reveal className="compare-wrap">
           <table className="compare">
@@ -249,7 +254,7 @@ export function Niches() {
       <div className="container">
         <SectionHead
           eyebrow="Para quién"
-          title="Hecho para tu tipo de negocio"
+          title="Hecho para su tipo de negocio"
           lede="Empezamos con un nicho y lo dominamos antes de pasar al siguiente."
         />
         <Reveal stagger className="niches">
@@ -272,18 +277,23 @@ export function Pricing() {
       <div className="container">
         <SectionHead
           eyebrow="Planes"
-          title="Elegí tu plan"
-          lede="Setup único para dejarlo andando. Luego una cuota mensual. Contrato anual: −10% desde el día 1."
+          title="Elija su plan"
+          lede="Empiece con el piloto de 30 días y luego siga con un plan mensual, sin permanencia. Precios en COP, IVA incluido."
         />
         <Reveal stagger className="pricing">
           {PLANS.map((p) => (
             <div className={'plan' + (p.featured ? ' plan--featured' : '')} key={p.name}>
-              {p.featured && <span className="plan__flag">Más elegido</span>}
+              {p.flag && <span className="plan__flag">{p.flag}</span>}
               <h3>{p.name}</h3>
               <div className="price num">{p.price}<small>{p.period}</small></div>
               <div className="price-note">{p.note}</div>
               <ul>
-                {p.items.map((it) => <li key={it}>{it}</li>)}
+                {p.items.map((it) => (
+                  <li key={it.text}>
+                    {it.text}
+                    {it.soon && <SoonBadge version={it.soon} />}
+                  </li>
+                ))}
               </ul>
               <a
                 className={'btn ' + (p.featured ? 'btn--teal' : 'btn--ghost')}
@@ -291,7 +301,7 @@ export function Pricing() {
                 target="_blank"
                 rel="noopener"
               >
-                Elegir {p.name}
+                {p.cta}
               </a>
             </div>
           ))}
@@ -302,15 +312,52 @@ export function Pricing() {
   )
 }
 
+export function Pilot() {
+  return (
+    <section className="section section--alt" id="piloto">
+      <div className="container">
+        <SectionHead
+          eyebrow="Para empezar"
+          title="Piloto de 30 días"
+          lede="Un asistente en WhatsApp que atiende a sus pacientes y deja a recepción lo que requiere una persona. Al final medimos con números de su clínica y usted decide si sigue."
+        />
+        <Reveal className="pilot">
+          <div className="pilot__price">
+            <div className="price num">{PILOT.price}</div>
+            <p>{PILOT.note}</p>
+            <a className="btn btn--primary" href={WHATSAPP_URL} target="_blank" rel="noopener">
+              Quiero el piloto
+            </a>
+          </div>
+          <div className="pilot__body">
+            <h3>Qué incluye</h3>
+            <ul className="checklist">
+              {PILOT.items.map((it) => <li key={it}>{it}</li>)}
+            </ul>
+            <h3>Condiciones</h3>
+            <ul className="plain-list">
+              {PILOT.terms.map((t) => <li key={t}>{t}</li>)}
+            </ul>
+          </div>
+        </Reveal>
+      </div>
+    </section>
+  )
+}
+
 export function Guarantee() {
   return (
     <section className="section guarantee">
       <div className="container">
         <Reveal className="inner">
-          <h2>Si no te rinde, no me pagás el mes siguiente</h2>
-          <p>
-            Si en el primer mes no recuperás al menos una cantidad de pacientes que acordamos
-            juntos, el siguiente mes no lo cobro. Así de simple. Yo también pongo la piel.
+          <h2>Garantía del piloto: reembolso total si no se cumplen 2 de 3 umbrales</h2>
+          <p>Durante los 30 días medimos tres umbrales. Si no se cumplen al menos dos, le reembolsamos el piloto completo.</p>
+          <ol className="thresholds">
+            {GUARANTEE_THRESHOLDS.map((t) => <li key={t}>{t}</li>)}
+          </ol>
+          <p className="guarantee__fine">
+            La línea base se levanta 7 días antes del inicio. Si ambas partes lo acuerdan, puede
+            extender un único mes adicional al precio del plan Starter.
           </p>
           <a className="btn btn--whatsapp" href={WHATSAPP_URL} target="_blank" rel="noopener">
             Quiero la demo de 10 min
@@ -325,7 +372,7 @@ export function Faq() {
   return (
     <section className="section" id="faq">
       <div className="container">
-        <SectionHead eyebrow="Preguntas frecuentes" title="Antes de que preguntes" />
+        <SectionHead eyebrow="Preguntas frecuentes" title="Antes de que pregunte" />
         <Reveal className="faq">
           {FAQS.map((f) => (
             <details key={f.q}>
@@ -345,13 +392,13 @@ export function FinalCta() {
       <div className="container">
         <Reveal>
           <span className="eyebrow">Empecemos</span>
-          <h2>Tu paciente te escribió hace 2 minutos.<br />¿Ya le respondiste?</h2>
-          <p className="lede">En 10 minutos te muestro cómo tu empleado digital lo atiende solo.</p>
+          <h2>Su paciente le escribió hace 2 minutos.<br />¿Ya le respondió?</h2>
+          <p className="lede">En 10 minutos le muestro cómo su empleado digital lo atiende.</p>
           <a className="btn btn--primary" href={WHATSAPP_URL} target="_blank" rel="noopener">
             Ver demo de 10 min
           </a>
           <a className="btn btn--ghost" href={WHATSAPP_URL} target="_blank" rel="noopener">
-            O escribime por WhatsApp
+            O escríbanos por WhatsApp
           </a>
           <PrivacyNote />
         </Reveal>
