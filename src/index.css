@@ -641,3 +641,22 @@ p { margin: 0; }
 @media (max-width: 940px) {
   .pilot { grid-template-columns: 1fr; }
 }
+
+/* Cabecera compacta en pantallas pequeñas */
+.nav .btn { white-space: nowrap; }
+@media (max-width: 480px) {
+  .site-header .container { padding: 0 14px; gap: 8px; }
+  .brand .name { font-size: 1rem; }
+  .nav { gap: 8px; }
+  .nav .btn { padding: 8px 12px; font-size: 0.8rem; }
+  .theme-toggle__btn { width: 26px; height: 26px; }
+  .btn { padding: 13px 22px; }
+}
+.nav a.link { white-space: nowrap; }
+@media (max-width: 1040px) {
+  .nav { gap: 14px; }
+  .nav a.link { display: none; }
+}
+@media (max-width: 400px) {
+  .brand .name { display: none; }
+}
