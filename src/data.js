@@ -4,8 +4,9 @@
 
 const WHATSAPP_TEXT =
   '¡Hola! 👋 Quiero una demo de 10 minutos para mi negocio.'
-export const WHATSAPP_URL = 'https://wa.me/573151361062?text=' + encodeURIComponent(WHATSAPP_TEXT)
+export const WHATSAPP_URL = 'https://wa.me/573150993050?text=' + encodeURIComponent(WHATSAPP_TEXT)
 export const EMAIL = 'contact.kingbytesnet@gmail.com'
+export const PHONE = '+57 315 099 3050'
 
 export const NAV = [
   { label: 'El problema', href: '#problema' },

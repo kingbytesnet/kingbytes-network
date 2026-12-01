@@ -52,7 +52,7 @@ npm run preview    # sirve el build
 
 ## Pendientes antes de publicar
 
-- [x] Número de WhatsApp configurado: `+57 315 1361062` → `https://wa.me/573151361062`.
+- [x] Número de WhatsApp configurado: `+57 315 099 3050` → `https://wa.me/573150993050`.
 - [x] Email real: `contact.kingbytesnet@gmail.com`.
 - [ ] Ajustar métricas (sección *stats*, *garantía*) con números reales de los 3–5 pilotos.
 - [ ] Agregar testimonios con permiso cuando existan.

@@ -53,7 +53,7 @@ Landing de 1 página de **Kingbytes Network** (mensaje central: *"Tu empleado di
 
 | Dato | Valor | Estado |
 |---|---|---|
-| WhatsApp | `+57 315 1361062` → `https://wa.me/573151361062` | ✅ real |
+| WhatsApp | `+57 315 099 3050` → `https://wa.me/573150993050` | ✅ real |
 | Email | `contact.kingbytesnet@gmail.com` | ✅ real |
 | Instagram | `@kingbytesnet` | ✅ real |
 | X | `@kingbytesnet` | ✅ real |
