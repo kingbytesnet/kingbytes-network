@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://kingbytesnet.github.io/kingbytes-network/sitemap.xml
