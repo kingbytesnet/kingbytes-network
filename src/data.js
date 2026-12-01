@@ -6,6 +6,9 @@
 const WHATSAPP_TEXT =
   '¡Hola! 👋 Quiero una demo de 10 minutos para mi negocio.'
 export const WHATSAPP_URL = 'https://wa.me/573150993050?text=' + encodeURIComponent(WHATSAPP_TEXT)
+export const NOTIFY_PREMIUM_URL =
+  'https://wa.me/573150993050?text=' +
+  encodeURIComponent('¡Hola! 👋 Quiero que me avisen cuando el plan Premium esté disponible.')
 export const EMAIL = 'contact.kingbytesnet@gmail.com'
 export const PHONE = '+57 315 099 3050'
 
@@ -191,15 +194,18 @@ export const PLANS = [
     name: 'Premium',
     price: 'COP 3.200.000',
     period: '/mes',
-    note: 'Para clínicas con varias sedes',
+    note: 'Para clínicas con varias sedes. Precio de referencia, aún no se vende.',
+    flag: 'Próximamente (v1.2)',
+    soonPlan: true,
     items: [
-      { text: 'Todo lo del plan Pro' },
-      { text: 'Soporte prioritario' },
+      { text: 'Todo lo del plan Pro', soon: 'v1.2' },
+      { text: 'Soporte prioritario', soon: 'v1.2' },
       { text: 'Multi-sede', soon: 'v1.2' },
       { text: 'Integración con CRM', soon: 'v1.2' },
       { text: 'Encuesta post-cita', soon: 'v1.2' },
     ],
-    cta: 'Consultar Premium',
+    cta: 'Avisarme cuando esté',
+    ctaHref: NOTIFY_PREMIUM_URL,
   },
 ]
 
