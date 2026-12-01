@@ -97,3 +97,11 @@ export function SectionHead({ eyebrow, title, lede }) {
     </Reveal>
   )
 }
+
+export function PrivacyNote({ className = '' }) {
+  return (
+    <p className={'privacy-note ' + className}>
+      Al escribirnos acepta nuestro <a href="./privacidad.html">aviso de privacidad</a>.
+    </p>
+  )
+}

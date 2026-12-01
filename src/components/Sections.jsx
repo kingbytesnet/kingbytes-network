@@ -15,7 +15,7 @@ import {
   FAQS,
   WHATSAPP_URL,
 } from '../data.js'
-import { SectionHead, Reveal, CountUp } from './ui.jsx'
+import { SectionHead, Reveal, CountUp, PrivacyNote } from './ui.jsx'
 import Icon from '../icons.jsx'
 
 export function Stats() {
@@ -353,6 +353,7 @@ export function FinalCta() {
           <a className="btn btn--ghost" href={WHATSAPP_URL} target="_blank" rel="noopener">
             O escribime por WhatsApp
           </a>
+          <PrivacyNote />
         </Reveal>
       </div>
     </section>

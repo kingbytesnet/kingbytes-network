@@ -46,7 +46,7 @@ const ICONS = {
   facebook: FacebookIcon,
 }
 
-export default function Footer() {
+export default function Footer({ base = '' }) {
   return (
     <footer className="site-footer">
       <div className="container">
@@ -61,10 +61,11 @@ export default function Footer() {
         <div className="footer-col">
           <h4>Explorá</h4>
           <ul>
-            <li><a href="#problema">El problema</a></li>
-            <li><a href="#como-funciona">Cómo funciona</a></li>
-            <li><a href="#planes">Planes</a></li>
-            <li><a href="#faq">Preguntas</a></li>
+            <li><a href={base + '#problema'}>El problema</a></li>
+            <li><a href={base + '#como-funciona'}>Cómo funciona</a></li>
+            <li><a href={base + '#planes'}>Planes</a></li>
+            <li><a href={base + '#faq'}>Preguntas</a></li>
+            <li><a href="./privacidad.html">Aviso de privacidad</a></li>
           </ul>
         </div>
 

@@ -1,5 +1,6 @@
 import { WHATSAPP_URL, HERO_TRUST } from '../data.js'
 import Icon from '../icons.jsx'
+import { PrivacyNote } from './ui.jsx'
 
 export default function Hero() {
   return (
@@ -24,6 +25,7 @@ export default function Hero() {
               Escribime por WhatsApp
             </a>
           </div>
+          <PrivacyNote />
           <ul className="hero__trust">
             {HERO_TRUST.map((t) => (
               <li key={t}>
