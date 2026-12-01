@@ -259,7 +259,7 @@ p { margin: 0; }
 .site-header .container { display: flex; align-items: center; justify-content: space-between; height: 72px; gap: 16px; }
 .brand { display: flex; align-items: center; gap: 10px; color: var(--text-strong); }
 .brand:hover { text-decoration: none; }
-.brand img { height: 38px; width: auto; }
+.brand img { height: 36px; width: auto; }
 .brand .name { font-weight: 800; font-size: 1.18rem; letter-spacing: -0.01em; }
 
 .nav { display: flex; gap: 22px; align-items: center; }

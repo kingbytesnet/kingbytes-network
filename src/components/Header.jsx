@@ -8,7 +8,7 @@ export default function Header({ base = '' }) {
     <header className="site-header">
       <div className="container">
         <a className="brand" href={base || '#top'}>
-          <Logo variant="isotipo" height={38} />
+          <Logo variant="isotipo" height={36} eager />
           <span className="name">Kingbytes</span>
         </a>
         <nav className="nav">

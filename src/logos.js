@@ -1,7 +1,7 @@
-import imagotipo from './assets/logos/imagotipo.png'
-import imagotipoWhite from './assets/logos/imagotipo-white.png'
-import isotipo from './assets/logos/isotipo.png'
-import isotipoWhite from './assets/logos/isotipo-white.png'
+import imagotipo from './assets/logos/imagotipo.webp'
+import imagotipoWhite from './assets/logos/imagotipo-white.webp'
+import isotipo from './assets/logos/isotipo.webp'
+import isotipoWhite from './assets/logos/isotipo-white.webp'
 
 const sets = {
   light: { imagotipo, isotipo },

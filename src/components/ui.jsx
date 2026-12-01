@@ -2,16 +2,22 @@ import { useEffect, useRef, useState } from 'react'
 import { useTheme } from '../useTheme.jsx'
 import { logosForTheme } from '../logos.js'
 
-export function Logo({ variant = 'isotipo', height = 38, className = '' }) {
+// Proporciones de los WebP (imagotipo 391x104, isotipo 65x72) para fijar width/height y evitar saltos de layout.
+const RATIO = { imagotipo: 391 / 104, isotipo: 65 / 72 }
+
+export function Logo({ variant = 'isotipo', height = 38, alt = '', className = '', eager = false }) {
   const { resolved } = useTheme()
   const set = logosForTheme(resolved)
   const src = variant === 'imagotipo' ? set.imagotipo : set.isotipo
+  const width = Math.round(height * RATIO[variant])
   return (
     <img
       src={src}
-      alt="Kingbytes Network"
+      alt={alt}
+      width={width}
       height={height}
-      style={{ height }}
+      loading={eager ? 'eager' : 'lazy'}
+      decoding="async"
       className={className}
     />
   )

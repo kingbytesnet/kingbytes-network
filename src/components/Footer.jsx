@@ -51,7 +51,7 @@ export default function Footer({ base = '' }) {
     <footer className="site-footer">
       <div className="container">
         <div className="footer-brand">
-          <Logo variant="imagotipo" height={52} />
+          <Logo variant="imagotipo" height={52} alt="Kingbytes Network, logotipo con corona" />
           <p>
             Su empleado digital que no duerme. IA aplicada a clínicas en Colombia: responde,
             agenda y da seguimiento a sus pacientes.
