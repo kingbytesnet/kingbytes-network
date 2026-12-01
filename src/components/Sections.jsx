@@ -89,7 +89,6 @@ export function Features() {
 
 export function Demo() {
   const [active, setActive] = useState(DEMOS[0].id)
-  const demo = DEMOS.find((d) => d.id === active)
 
   // Navegación por teclado del patrón WAI-ARIA tabs: flechas, Inicio y Fin.
   const onTabKeyDown = (e) => {
@@ -134,21 +133,30 @@ export function Demo() {
         </div>
 
         <Reveal className="demo-panel">
-          <div role="tabpanel" id={'panel-' + demo.id} aria-labelledby={'tab-' + demo.id} tabIndex={0}>
-          <div className="demo-panel__head">
-            <span className="demo-panel__title">{demo.title}</span>
-            {demo.soon && <SoonBadge version={demo.soon} />}
-            <span className="demo-panel__example">Conversación de ejemplo</span>
-          </div>
-          <div className="chat" key={active}>
-            {demo.steps.map((m, i) => (
-              <div className={'msg ' + (m.who === 'user' ? 'msg--in' : 'msg--out')} key={i}>
-                {m.who === 'bot' && <span className="meta">🤖 Empleado digital</span>}
-                {m.text}
+          {DEMOS.map((d) => (
+            <div
+              role="tabpanel"
+              id={'panel-' + d.id}
+              aria-labelledby={'tab-' + d.id}
+              tabIndex={0}
+              hidden={active !== d.id}
+              key={d.id}
+            >
+              <div className="demo-panel__head">
+                <span className="demo-panel__title">{d.title}</span>
+                {d.soon && <SoonBadge version={d.soon} />}
+                <span className="demo-panel__example">Conversación de ejemplo</span>
               </div>
-            ))}
-          </div>
-          </div>
+              <div className="chat">
+                {d.steps.map((m, i) => (
+                  <div className={'msg ' + (m.who === 'user' ? 'msg--in' : 'msg--out')} key={i}>
+                    {m.who === 'bot' && <span className="meta">🤖 Empleado digital</span>}
+                    {m.text}
+                  </div>
+                ))}
+              </div>
+            </div>
+          ))}
         </Reveal>
       </div>
     </section>
@@ -241,7 +249,7 @@ export function Comparison() {
         <SectionHead
           eyebrow="Por qué Kingbytes"
           title="Comparado con las alternativas"
-          lede="No vendemos 'IA mágica'. Vendemos resultados que se pueden medir."
+          lede="Nos enfocamos en resultados que se pueden medir."
         />
         <Reveal className="compare-wrap">
           <table className="compare">
@@ -301,7 +309,7 @@ export function Pricing() {
         />
         <Reveal stagger className="pricing">
           {PLANS.map((p) => (
-            <div className={'plan' + (p.featured ? ' plan--featured' : '')} key={p.name}>
+            <div className={'plan' + (p.featured ? ' plan--featured' : '') + (p.soonPlan ? ' plan--soon' : '')} key={p.name}>
               {p.flag && <span className="plan__flag">{p.flag}</span>}
               <h3>{p.name}</h3>
               <div className="price num">{p.price}<small>{p.period}</small></div>
@@ -316,7 +324,7 @@ export function Pricing() {
               </ul>
               <a
                 className={'btn ' + (p.featured ? 'btn--teal' : 'btn--ghost')}
-                href={WHATSAPP_URL}
+                href={p.ctaHref || WHATSAPP_URL}
                 target="_blank"
                 rel="noopener"
               >

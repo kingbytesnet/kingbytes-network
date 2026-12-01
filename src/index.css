@@ -29,6 +29,7 @@
   --accent-strong: #0B7A6F;
   --accent-soft: #14B8A6;
   --accent-on-primary: #14B8A6;
+  --btn-teal-hover-text: #FFFFFF;
   --focus: #0B7A6F;
 
   --success: #15803D;
@@ -67,6 +68,7 @@
   --primary: #FFFFFF;
   --primary-hover: #E2E8F0;
   --on-primary: #0B1F3A;
+  --btn-teal-hover-text: #052019;
 
   --accent: #2DD4BF;
   --accent-strong: #14B8A6;
@@ -105,6 +107,7 @@
     --primary: #FFFFFF;
     --primary-hover: #E2E8F0;
     --on-primary: #0B1F3A;
+    --btn-teal-hover-text: #052019;
     --accent: #2DD4BF;
     --accent-strong: #14B8A6;
     --accent-soft: #2DD4BF;
@@ -249,7 +252,7 @@ p { margin: 0; }
 .btn--primary:hover { background: var(--primary-hover); box-shadow: 0 0 0 1px var(--glow), 0 18px 40px -12px var(--glow); }
 
 .btn--teal { background: var(--accent); color: #052019; box-shadow: 0 0 22px -6px var(--glow); }
-.btn--teal:hover { background: var(--accent-strong); color: #FFFFFF; box-shadow: 0 0 30px -4px var(--glow); }
+.btn--teal:hover { background: var(--accent-strong); color: var(--btn-teal-hover-text); box-shadow: 0 0 30px -4px var(--glow); }
 
 .btn--ghost { background: var(--surface); color: var(--text-strong); border-color: var(--border); }
 .btn--ghost:hover { background: var(--bg-soft); box-shadow: var(--shadow-md); }
@@ -478,6 +481,7 @@ p { margin: 0; }
   background: var(--accent); color: #052019; font-weight: 700; font-size: 0.75rem; padding: 4px 14px;
   border-radius: 999px; white-space: nowrap; box-shadow: 0 0 18px -4px var(--glow);
 }
+.plan--soon .plan__flag { background: var(--surface-2); color: var(--text-strong); border: 1px solid var(--border); box-shadow: none; }
 .plan h3 { font-size: 1.1rem; margin-bottom: 6px; }
 .plan .price { font-size: 2.3rem; font-weight: 800; color: var(--text-strong); letter-spacing: -0.02em; }
 .plan .price small { font-size: 0.95rem; font-weight: 600; color: var(--muted); }
@@ -526,7 +530,7 @@ p { margin: 0; }
 .site-footer .container { display: grid; grid-template-columns: 1.5fr 1fr 1.2fr; gap: 40px; }
 .footer-brand img { height: 52px; width: auto; margin-bottom: 16px; }
 .footer-brand p { color: var(--muted); max-width: 340px; font-size: 0.95rem; }
-.site-footer h4 { font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.06em; margin: 0 0 16px; }
+.site-footer h2, .site-footer h3 { font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.06em; margin: 0 0 16px; }
 .site-footer ul { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 10px; }
 .site-footer a { color: var(--muted); }
 .site-footer a:hover { color: var(--accent-strong); }

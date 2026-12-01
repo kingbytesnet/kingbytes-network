@@ -37,8 +37,8 @@ Landing de 1 página de **Kingbytes Network** (mensaje central: *"Tu empleado di
 
 ## 4. Marca
 
-- Logos oficiales: `imagotipo.png` (ícono + wordmark) e `isotipo.png` (solo ícono).
-- **Variantes blancas** (`*-white.png`) para fondo oscuro: regla de marca = logo en blanco sobre oscuro. Se eligen automáticamente según el tema resuelto.
+- Logos oficiales: `imagotipo.webp` (ícono + wordmark) e `isotipo.webp` (solo ícono).
+- **Variantes blancas** (`*-white.webp`) para fondo oscuro: regla de marca = logo en blanco sobre oscuro. Se eligen automáticamente según el tema resuelto.
 - Paleta: navy `#0B1F3A`, teal `#14B8A6`, verde `#16A64A`, oro `#B8860B`, fondo claro `#F8FAFC`, fondo oscuro `#0F172A`.
 - Detalle: ver `../CoreProjects/Kingbytes.Core/02-branding/brand-guidelines.md`.
 

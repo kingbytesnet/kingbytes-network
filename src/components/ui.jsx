@@ -66,7 +66,8 @@ export function Reveal({ children, className = '', stagger = false, delay = 0 })
 // Cuenta desde 0 hasta `value` al entrar al viewport.
 export function CountUp({ value, prefix = '', suffix = '' }) {
   const [ref, inView] = useInView({ threshold: 0.4 })
-  const [n, setN] = useState(0)
+  // Valor final por defecto: sin JS o con movimiento reducido no hay parpadeo de ceros.
+  const [n, setN] = useState(value)
   useEffect(() => {
     if (!inView) return
     if (typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) {

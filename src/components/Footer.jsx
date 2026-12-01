@@ -59,7 +59,7 @@ export default function Footer({ base = '' }) {
         </div>
 
         <div className="footer-col">
-          <h4>Explore</h4>
+          <h2>Explore</h2>
           <ul>
             <li><a href={base + '#problema'}>El problema</a></li>
             <li><a href={base + '#como-funciona'}>Cómo funciona</a></li>
@@ -70,7 +70,7 @@ export default function Footer({ base = '' }) {
         </div>
 
         <div className="footer-col">
-          <h4>Síganos</h4>
+          <h2>Síganos</h2>
           <div className="socials">
             {SOCIALS.map((s) => {
               const Icon = ICONS[s.icon]
@@ -105,7 +105,7 @@ export default function Footer({ base = '' }) {
       <div className="container">
         <div className="footer-bottom">
           <span>© 2026 Kingbytes Network · <a href={'mailto:' + EMAIL}>{EMAIL}</a></span>
-          <span>Resultados medibles, no IA mágica.</span>
+          <span>Resultados que se pueden medir.</span>
         </div>
       </div>
     </footer>
