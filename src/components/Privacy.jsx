@@ -40,7 +40,7 @@ export default function Privacy() {
 
           <h2 id="responsable">1. Responsable del tratamiento</h2>
           <p>
-            Kingbytes Network, nombre comercial de Deivid, persona natural, con
+            Kingbytes Network, nombre comercial de Deivid Ernesto Vega Cepeda, persona natural, con
             domicilio en Bogotá, Colombia, es la responsable del tratamiento de los datos
             personales descritos en este aviso.
           </p>
