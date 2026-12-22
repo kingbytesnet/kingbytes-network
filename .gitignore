@@ -10,3 +10,7 @@ npm-debug.log*
 .env.*
 !.env.example
 __pycache__/
+
+# Repositorios propios (panel y bot)
+/kinghub/
+/n8n/
