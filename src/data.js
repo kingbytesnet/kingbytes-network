@@ -4,8 +4,14 @@
 // REPORT es un ejemplo ilustrativo (no son resultados reales) hasta tener datos de pilotos.
 
 const WHATSAPP_TEXT =
-  '¡Hola! 👋 Quiero una demo de 10 minutos para mi negocio.'
+  '¡Hola! 👋 Quiero una demo de 10 minutos para mi clínica.'
 export const WHATSAPP_URL = 'https://wa.me/573150993050?text=' + encodeURIComponent(WHATSAPP_TEXT)
+export const WHATSAPP_PILOT_URL =
+  'https://wa.me/573150993050?text=' +
+  encodeURIComponent('¡Hola! 👋 Quiero contratar el piloto de 30 días para mi clínica.')
+export const WHATSAPP_GUARANTEE_URL =
+  'https://wa.me/573150993050?text=' +
+  encodeURIComponent('¡Hola! 👋 Quiero la demo de 10 min para conocer el asistente.')
 export const NOTIFY_PREMIUM_URL =
   'https://wa.me/573150993050?text=' +
   encodeURIComponent('¡Hola! 👋 Quiero que me avisen cuando el plan Premium esté disponible.')
@@ -30,19 +36,12 @@ export const HERO_TRUST = [
 
 // --- Compromisos del servicio (animan count-up al entrar en viewport) ---
 // Son términos de la oferta y de la garantía del piloto, no resultados obtenidos.
-export const STATS = [
-  { prefix: '', value: 24, suffix: '/7', label: 'de cobertura, sin feriados ni huecos' },
-  { prefix: '<', value: 1, suffix: 'min', label: 'meta de respuesta, que medimos en el piloto con su línea base' },
-  { prefix: '<', value: 2, suffix: 'días', label: 'de configuración inicial (onboarding)' },
-  { prefix: '', value: 30, suffix: 'días', label: 'de piloto, con garantía de reembolso medible' },
-]
-
 // --- Problema ---
 export const PROBLEMS = [
-  { icon: '📵', title: 'El teléfono suena y nadie atiende', text: 'Fuera de horario, el fin de semana o cuando la recepción está ocupada, el mensaje o la llamada se pierden.' },
-  { icon: '⏳', title: 'Responde en horas (o días)', text: 'Para cuando usted contesta, el paciente puede haber escrito a otra clínica.' },
-  { icon: '🥶', title: 'Pacientes que no vuelven', text: 'Los que dejaron de venir no reciben un mensaje que los invite a regresar. Nadie les hace seguimiento.' },
-  { icon: '📅', title: 'Agenda con huecos', text: 'Citas que se olvidan o se cancelan a último momento y quedan vacíos que nadie llena.' },
+  { icon: 'phone', title: 'El teléfono suena y nadie atiende', text: 'Fuera de horario, el fin de semana o cuando la recepción está ocupada, el mensaje o la llamada se pierden.' },
+  { icon: 'clock', title: 'Responde en horas (o días)', text: 'Para cuando usted contesta, el paciente puede haber escrito a otra clínica.' },
+  { icon: 'userCheck', title: 'Pacientes que no vuelven', text: 'Los que dejaron de venir no reciben un mensaje que los invite a regresar. Nadie les hace seguimiento.' },
+  { icon: 'calendar', title: 'Agenda con huecos', text: 'Citas que se olvidan o se cancelan a último momento y quedan vacíos que nadie llena.' },
 ]
 
 // --- Features (bento). soon: true => aún no está operativo ---
@@ -96,16 +95,6 @@ export const STEPS = [
   { step: 'Paso 1', title: 'Demo de 10 minutos', text: 'Le muestro con su propia clínica cómo atiende el asistente. Si no le convence, no seguimos.' },
   { step: 'Paso 2', title: 'Onboarding en menos de 2 días', text: 'Configuramos todo con sus servicios, precios y horarios. Usted sigue trabajando normal.' },
   { step: 'Paso 3', title: 'Go-live y medición', text: 'Publicamos, capacitamos a su equipo 30 minutos y empezamos a medir respuestas, citas agendadas y escalamientos.' },
-]
-
-// --- Stack / integraciones (bento) ---
-export const STACK = [
-  { icon: 'message', name: 'WhatsApp Cloud API', desc: 'El canal oficial de Meta, sobre un número de WhatsApp Business dedicado.' },
-  { icon: 'workflow', name: 'n8n', desc: 'Automatización auto-hospedada que conecta todo el flujo sin código.' },
-  { icon: 'calendar', name: 'Cal.com', desc: 'Agenda y disponibilidad real de su equipo, integrada.' },
-  { icon: 'sparkles', name: 'Modelo de lenguaje (IA)', desc: 'Respuestas naturales en español, con trato de usted por defecto. Usamos APIs de pago cuyos términos excluyen el entrenamiento con sus datos.' },
-  { icon: 'zap', name: 'Cloudflare', desc: 'Procesamiento en la nube para atender 24/7, sin depender de un computador encendido.' },
-  { icon: 'shield', name: 'Sus datos, suyos', desc: 'El asistente no recibe ni guarda historia clínica ni diagnósticos: solo datos de agenda. No vendemos sus datos.' },
 ]
 
 // --- Comparativa ---

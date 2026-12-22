@@ -10,19 +10,25 @@ export default function Hero() {
         <div className="hero__copy">
           <span className="eyebrow">Empleado digital para clínicas en Colombia</span>
           <h1>
-            Su empleado digital que <span className="accent">no duerme</span>.
+            Su empleado digital que no duerme.
           </h1>
           <p className="lede">
             Responda a sus pacientes en segundos, agende citas y atienda a quienes le escriben fuera
             de horario, con respuestas claras y un traspaso a su equipo cuando hace falta.
           </p>
           <div className="hero__cta">
-            <a className="btn btn--primary" href="#producto">
-              Ver conversación de ejemplo
-            </a>
-            <a className="btn btn--whatsapp" href={WHATSAPP_URL} target="_blank" rel="noopener">
+            <a
+              id="hero-whatsapp-btn"
+              className="btn btn--whatsapp"
+              href={WHATSAPP_URL}
+              target="_blank"
+              rel="noopener"
+            >
               <Icon name="whatsapp" size={17} />
               Escríbanos por WhatsApp
+            </a>
+            <a className="btn btn--ghost" href="#producto">
+              Ver conversación de ejemplo
             </a>
           </div>
           <PrivacyNote />
@@ -38,25 +44,31 @@ export default function Hero() {
 
         <div className="hero__visual">
           <div className="chat-head">
-            <span className="chat-head__avatar">🤖</span>
             <span className="chat-head__title">
-              Asistente 24/7 <em>· en línea</em>
+              Recepción cerrada <em>Abre a las 8:00 a. m.</em>
             </span>
-            <span className="dot-live" aria-hidden="true" />
           </div>
-          <div className="chat">
-            <div className="msg msg--out">
-              <span className="meta">Empleado digital</span>
-              Hola 👋 ¿Desea agendar una cita? Le confirmo el horario en un momento.
-            </div>
-            <div className="msg msg--in">Hola, ¿tienen cita para mañana en la tarde?</div>
-            <div className="msg msg--out">
-              ¡Sí! Mañana hay disponibilidad a las 3:30 p. m. con la Dra. Pérez, ¿se la reservo?
-            </div>
-            <div className="msg msg--in">Sí, por favor 🙌</div>
-            <div className="msg msg--out">
-              Listo ✅ Le envié el recordatorio y le aviso 2 h antes.
-              <span className="time">14:03</span>
+          <div className="chat-container-wrap">
+            <span className="chat-badge-label">Conversación de ejemplo</span>
+            <div className="chat">
+              <div className="msg msg--in">
+                Hola, ¿tienen cita para mañana en la tarde?
+                <span className="time">11:47 p. m.</span>
+              </div>
+              <div className="msg msg--out">
+                <span className="meta">Empleado digital</span>
+                ¡Hola! Sí, hay disponibilidad a las 3:30 p. m. con la Dra. Pérez, ¿se la reservo?
+                <span className="time">11:47 p. m.</span>
+              </div>
+              <div className="msg msg--in">
+                Sí, por favor
+                <span className="time">11:48 p. m.</span>
+              </div>
+              <div className="msg msg--out">
+                <span className="meta">Empleado digital</span>
+                Listo ✅ Quedó agendada. Le recordaré 2 h antes.
+                <span className="time">11:48 p. m.</span>
+              </div>
             </div>
           </div>
         </div>

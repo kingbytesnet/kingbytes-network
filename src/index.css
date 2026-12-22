@@ -151,7 +151,7 @@ a:hover { text-decoration: underline; }
 /* Foco visible para teclado */
 :focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; border-radius: 4px; }
 .btn:focus-visible, .demo-tab:focus-visible, .theme-toggle__btn:focus-visible { border-radius: 999px; }
-.pilot__price :focus-visible, .guarantee :focus-visible, .stats :focus-visible { outline-color: var(--accent-on-primary); }
+.pilot__price :focus-visible, .guarantee :focus-visible { outline-color: var(--accent-on-primary); }
 .faq summary:focus-visible { outline-offset: -3px; border-radius: var(--r-md); }
 
 /* Enlace "saltar al contenido" */
@@ -330,7 +330,9 @@ p { margin: 0; }
 .chat-head { display: flex; align-items: center; gap: 10px; padding: 14px 16px; border-bottom: 1px solid var(--border); background: var(--bg-soft); }
 .chat-head__avatar { font-size: 1.3rem; }
 .chat-head__title { font-weight: 700; font-size: 0.95rem; color: var(--text-strong); }
-.chat-head__title em { font-style: normal; color: var(--success); font-weight: 600; font-size: 0.85rem; }
+.chat-head__title { flex: 1; min-width: 0; line-height: 1.3; }
+.chat-head__title em { display: inline-block; white-space: nowrap; font-style: normal; color: var(--muted); font-weight: 600; font-size: 0.85rem; }
+.chat-badge-label { display: block; padding: 12px 18px 0; font-size: 0.78rem; color: var(--muted); }
 .dot-live { width: 9px; height: 9px; border-radius: 50%; background: var(--success); box-shadow: 0 0 0 0 var(--success); margin-left: auto; animation: pulse 2s ease-out infinite; }
 @keyframes pulse {
   0% { box-shadow: 0 0 0 0 rgba(22, 163, 74, 0.5); }
@@ -346,15 +348,6 @@ p { margin: 0; }
 .msg .time { display: block; font-size: 0.7rem; margin-top: 6px; opacity: 0.7; text-align: right; }
 
 /* ==========================================================================
-   Stats
-   ========================================================================== */
-.stats { background: var(--primary); color: var(--on-primary); }
-.stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 36px; }
-.stat .big { font-size: clamp(2.2rem, 4vw, 3rem); font-weight: 800; letter-spacing: -0.02em; line-height: 1; color: var(--on-primary); text-shadow: 0 0 26px var(--glow-soft); }
-.stat .big em { font-style: normal; font-size: 0.5em; font-weight: 700; color: var(--accent-on-primary); margin-left: 2px; }
-.stat .label { color: color-mix(in srgb, var(--on-primary) 72%, transparent); font-size: 0.95rem; margin-top: 10px; }
-
-/* ==========================================================================
    Problema
    ========================================================================== */
 .problem-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; max-width: 880px; margin: 0 auto; }
@@ -363,7 +356,8 @@ p { margin: 0; }
   padding: 28px; box-shadow: var(--shadow-sm); transition: box-shadow 0.25s ease, border-color 0.25s ease, transform 0.25s ease;
 }
 .problem-card:hover { box-shadow: var(--shadow-md), 0 0 34px -18px var(--glow); border-color: var(--accent-soft); transform: translateY(-3px); }
-.problem-card .icon { font-size: 1.7rem; line-height: 1; }
+.problem-card .icon { display: flex; line-height: 1; color: var(--accent-strong); }
+.problem-card .icon svg { width: 22px; height: 22px; flex: 0 0 auto; }
 .problem-card h3 { margin: 14px 0 8px; }
 .problem-card p { color: var(--muted); }
 
@@ -417,16 +411,6 @@ p { margin: 0; }
 .step .step-num { font-size: 0.82rem; font-weight: 800; letter-spacing: 0.07em; text-transform: uppercase; color: var(--accent-strong); margin-bottom: 12px; }
 .step h3 { margin-bottom: 10px; }
 .step p { color: var(--muted); }
-
-/* ==========================================================================
-   Stack (bento)
-   ========================================================================== */
-.stack-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
-.stack-item { padding: 26px; border-radius: var(--r-md); background: var(--surface); border: 1px solid var(--border); transition: box-shadow 0.25s ease, border-color 0.25s ease, transform 0.25s ease; }
-.stack-item:hover { box-shadow: var(--shadow-md), 0 0 30px -16px var(--glow); border-color: var(--accent-soft); transform: translateY(-3px); }
-.stack-item__icon { width: 44px; height: 44px; border-radius: 12px; background: var(--bg-soft); color: var(--accent-strong); display: flex; align-items: center; justify-content: center; margin-bottom: 14px; }
-.stack-item h3 { margin: 0 0 6px; font-size: 1.05rem; }
-.stack-item p { color: var(--muted); font-size: 0.93rem; }
 
 /* ==========================================================================
    Reporte
@@ -543,9 +527,7 @@ p { margin: 0; }
    Responsive
    ========================================================================== */
 @media (max-width: 1024px) {
-  .stats-grid { grid-template-columns: repeat(2, 1fr); gap: 28px; }
   .features-grid { grid-template-columns: repeat(2, 1fr); }
-  .stack-grid { grid-template-columns: repeat(2, 1fr); }
   .report-grid { grid-template-columns: repeat(2, 1fr); }
   .report-item:nth-child(2) { border-right: none; }
   .report-item:nth-child(n + 3) { border-top: 1px solid var(--border); }
@@ -553,21 +535,20 @@ p { margin: 0; }
 
 @media (max-width: 940px) {
   .hero .container { grid-template-columns: 1fr; }
-  .hero__visual { order: -1; max-width: 460px; }
+  .hero .container { gap: 36px; }
+  .hero__visual { max-width: 460px; }
   .problem-grid, .steps, .niches, .pricing { grid-template-columns: 1fr; }
   .site-footer .container { grid-template-columns: 1fr; }
 }
 
 @media (max-width: 640px) {
-  .nav { gap: 12px; }
-  .nav a.link { display: none; }
   .section { padding: 58px 0; }
-  .hero { padding: 56px 0 68px; }
+  .hero { padding: 32px 0 56px; }
+  .hero h1 { margin-bottom: 16px; }
+  .hero .lede { margin-bottom: 22px; }
+  .hero__cta { margin-bottom: 20px; }
   .features-grid { grid-template-columns: 1fr; }
   .feature:first-child { grid-column: span 1; }
-  .stack-grid { grid-template-columns: 1fr; }
-  .stats-grid { grid-template-columns: 1fr 1fr; gap: 22px; }
-  .stat .big { font-size: 2rem; }
   .compare { font-size: 0.85rem; }
   .compare th, .compare td { padding: 12px 12px; }
   .report-grid { grid-template-columns: 1fr 1fr; }
@@ -583,7 +564,7 @@ p { margin: 0; }
   .dot-live { animation: none; }
   .reveal, .reveal-stagger > * { opacity: 1; transform: none; transition: none; }
   .demo-panel .chat .msg { animation: none; }
-  .btn, .problem-card, .feature, .stack-item, .niche { transition: none; }
+  .btn, .problem-card, .feature, .niche { transition: none; }
 }
 
 /* ==========================================================================
@@ -657,10 +638,59 @@ p { margin: 0; }
   .btn { padding: 13px 22px; }
 }
 .nav a.link { white-space: nowrap; }
-@media (max-width: 1040px) {
-  .nav { gap: 14px; }
-  .nav a.link { display: none; }
-}
 @media (max-width: 400px) {
   .brand .name { display: none; }
 }
+
+/* ---- Menú móvil ---- */
+.menu-toggle { display: none; align-items: center; justify-content: center; width: 44px; height: 44px; padding: 0; background: none; border: none; color: var(--text); cursor: pointer; border-radius: var(--r-sm); }
+.nav__theme { display: flex; align-items: center; }
+@media (max-width: 1040px) {
+  .menu-toggle { display: inline-flex; }
+  .nav { display: none; }
+  .nav.is-open {
+    display: flex; flex-direction: column; align-items: stretch; gap: 0;
+    position: absolute; top: 100%; left: 0; right: 0;
+    background: var(--surface); border-bottom: 1px solid var(--border);
+    max-height: calc(100dvh - 72px); overflow: auto;
+  }
+  .nav.is-open a.link { display: flex; align-items: center; min-height: 48px; width: 100%; padding: 0 24px; font-size: 1.05rem; }
+  .nav.is-open .nav__theme { padding: 10px 24px; }
+  .nav.is-open .btn { margin: 8px 24px 20px; justify-content: center; padding: 14px 22px; font-size: 1rem; }
+}
+
+/* ---- WhatsApp fijo (móvil) ---- */
+.whatsapp-sticky { display: none; }
+@media (max-width: 640px) {
+  body { padding-bottom: calc(76px + env(safe-area-inset-bottom, 0px)); }
+  .whatsapp-sticky {
+    display: flex; align-items: center; justify-content: center; gap: 10px;
+    position: fixed; z-index: 60; left: 12px; right: 12px; bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+    height: 52px; border-radius: 999px; font-weight: 700; font-size: 1rem; text-decoration: none;
+    background: #25D366; color: #062A13; box-shadow: 0 0 24px -8px rgba(37, 211, 102, 0.7), var(--shadow-md);
+    transform: translateY(calc(100% + 24px + env(safe-area-inset-bottom, 0px)));
+    visibility: hidden; pointer-events: none;
+    transition: transform 0.3s ease, visibility 0s linear 0.3s;
+  }
+  .whatsapp-sticky:hover { background: #1FBD59; text-decoration: none; }
+  .whatsapp-sticky.is-visible { transform: none; visibility: visible; pointer-events: auto; transition: transform 0.3s ease; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .whatsapp-sticky, .whatsapp-sticky.is-visible { transition: none; }
+}
+
+/* ---- Horario ---- */
+.hours-comparison { max-width: 860px; margin: 0 auto; }
+.hours-row { display: grid; grid-template-columns: 1fr auto; align-items: baseline; column-gap: 12px; row-gap: 8px; margin-bottom: 20px; }
+.hours-bars { display: contents; }
+.hours-label { grid-column: 1; grid-row: 1; font-weight: 700; color: var(--text-strong); }
+.hours-tag { grid-column: 2; grid-row: 1; font-size: 0.9rem; color: var(--muted); font-variant-numeric: tabular-nums; text-align: right; }
+.hours-track { grid-column: 1 / -1; grid-row: 2; position: relative; height: 28px; overflow: hidden; border-radius: var(--r-sm); background: var(--surface-2); border: 1px solid var(--border); }
+.hours-fill { position: absolute; top: 0; height: 100%; }
+.hours-fill--partial { background: var(--muted); }
+.hours-fill--full { background: var(--accent); }
+.hours-now { position: absolute; top: 0; height: 100%; width: 2px; margin-left: -2px; background: var(--text-strong); }
+.hours-scale { position: relative; height: 20px; font-size: 0.78rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+.hours-scale span { position: absolute; top: 0; transform: translateX(-50%); white-space: nowrap; }
+.hours-scale span:first-child { transform: none; }
+.hours-scale span:last-child { transform: translateX(-100%); }

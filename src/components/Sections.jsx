@@ -1,11 +1,9 @@
 import { useState } from 'react'
 import {
-  STATS,
   PROBLEMS,
   FEATURES,
   DEMOS,
   STEPS,
-  STACK,
   REPORT,
   COMPARE_COLS,
   COMPARE_ROWS,
@@ -16,23 +14,52 @@ import {
   GUARANTEE_THRESHOLDS,
   FAQS,
   WHATSAPP_URL,
+  WHATSAPP_PILOT_URL,
+  WHATSAPP_GUARANTEE_URL,
 } from '../data.js'
-import { SectionHead, Reveal, CountUp, PrivacyNote, SoonBadge } from './ui.jsx'
+import { SectionHead, Reveal, PrivacyNote, SoonBadge } from './ui.jsx'
 import Icon from '../icons.jsx'
 
 export function Stats() {
   return (
-    <section className="stats">
+    <section className="section section--alt hours">
       <div className="container">
-        <Reveal stagger className="stats-grid">
-          {STATS.map((s, i) => (
-            <div className="stat" key={i}>
-              <div className="big">
-                <CountUp value={s.value} prefix={s.prefix} suffix={s.suffix} />
+        <SectionHead
+          eyebrow="La noche también cuenta"
+          title="A las 11:47 p. m. su recepción está cerrada. Su WhatsApp no."
+          lede="Horario de ejemplo: recepción de 8:00 a. m. a 6:00 p. m. Las otras 14 horas, sus pacientes también escriben."
+        />
+        <Reveal stagger className="hours-comparison">
+          <div className="hours-row">
+            <span className="hours-label">Su recepción</span>
+            <div className="hours-bars">
+              <div className="hours-track" role="img" aria-label="Su recepción atiende de 8:00 a. m. a 6:00 p. m.">
+                <div
+                  className="hours-fill hours-fill--partial"
+                  style={{ left: '33.33%', width: '41.67%' }}
+                />
+                <span className="hours-now" style={{ left: '99.1%' }} />
               </div>
-              <div className="label">{s.label}</div>
+              <span className="hours-tag">8:00 a. m. a 6:00 p. m.</span>
             </div>
-          ))}
+          </div>
+          <div className="hours-row">
+            <span className="hours-label">Su empleado digital</span>
+            <div className="hours-bars">
+              <div className="hours-track" role="img" aria-label="Su empleado digital atiende las 24 horas">
+                <div className="hours-fill hours-fill--full" style={{ left: '0%', width: '100%' }} />
+                <span className="hours-now" style={{ left: '99.1%' }} />
+              </div>
+              <span className="hours-tag">24 horas</span>
+            </div>
+          </div>
+          <div className="hours-scale" aria-hidden="true">
+            <span style={{ left: '0%' }}>12 a. m.</span>
+            <span style={{ left: '25%' }}>6 a. m.</span>
+            <span style={{ left: '50%' }}>12 m.</span>
+            <span style={{ left: '75%' }}>6 p. m.</span>
+            <span style={{ left: '100%' }}>12 a. m.</span>
+          </div>
         </Reveal>
       </div>
     </section>
@@ -51,7 +78,7 @@ export function Problem() {
         <Reveal stagger className="problem-grid">
           {PROBLEMS.map((p) => (
             <div className="problem-card" key={p.title}>
-              <div className="icon">{p.icon}</div>
+              <div className="icon"><Icon name={p.icon} size={22} /></div>
               <h3>{p.title}</h3>
               <p>{p.text}</p>
             </div>
@@ -178,31 +205,6 @@ export function HowItWorks() {
               <div className="step-num">{s.step}</div>
               <h3>{s.title}</h3>
               <p>{s.text}</p>
-            </div>
-          ))}
-        </Reveal>
-      </div>
-    </section>
-  )
-}
-
-export function Stack() {
-  return (
-    <section className="section">
-      <div className="container">
-        <SectionHead
-          eyebrow="Tecnología confiable"
-          title="Orquestamos herramientas líderes"
-          lede="Conectamos herramientas probadas para que el servicio sea robusto y económico de operar."
-        />
-        <Reveal stagger className="stack-grid">
-          {STACK.map((t) => (
-            <div className="stack-item" key={t.name}>
-              <div className="stack-item__icon">
-                <Icon name={t.icon} size={22} />
-              </div>
-              <h3>{t.name}</h3>
-              <p>{t.desc}</p>
             </div>
           ))}
         </Reveal>
@@ -352,7 +354,7 @@ export function Pilot() {
           <div className="pilot__price">
             <div className="price num">{PILOT.price}</div>
             <p>{PILOT.note}</p>
-            <a className="btn btn--primary" href={WHATSAPP_URL} target="_blank" rel="noopener">
+            <a className="btn btn--primary" href={WHATSAPP_PILOT_URL} target="_blank" rel="noopener">
               Quiero el piloto
             </a>
           </div>
@@ -386,7 +388,7 @@ export function Guarantee() {
             La línea base se levanta 7 días antes del inicio. Si ambas partes lo acuerdan, puede
             extender un único mes adicional al precio del plan Starter.
           </p>
-          <a className="btn btn--whatsapp" href={WHATSAPP_URL} target="_blank" rel="noopener">
+          <a className="btn btn--whatsapp" href={WHATSAPP_GUARANTEE_URL} target="_blank" rel="noopener">
             Quiero la demo de 10 min
           </a>
         </Reveal>
@@ -421,11 +423,9 @@ export function FinalCta() {
           <span className="eyebrow">Empecemos</span>
           <h2>Su paciente le escribió hace 2 minutos.<br />¿Ya le respondió?</h2>
           <p className="lede">En 10 minutos le muestro cómo su empleado digital lo atiende.</p>
-          <a className="btn btn--primary" href={WHATSAPP_URL} target="_blank" rel="noopener">
-            Ver demo de 10 min
-          </a>
-          <a className="btn btn--ghost" href={WHATSAPP_URL} target="_blank" rel="noopener">
-            O escríbanos por WhatsApp
+          <a className="btn btn--whatsapp" href={WHATSAPP_URL} target="_blank" rel="noopener">
+            <Icon name="whatsapp" size={17} />
+            Escríbanos por WhatsApp
           </a>
           <PrivacyNote />
         </Reveal>

@@ -6,7 +6,6 @@ import {
   Features,
   Demo,
   HowItWorks,
-  Stack,
   Report,
   Comparison,
   Niches,
@@ -25,11 +24,10 @@ export default function App() {
       <main id="contenido" tabIndex={-1}>
         <Hero />
         <Stats />
+        <Demo />
         <Problem />
         <Features />
-        <Demo />
         <HowItWorks />
-        <Stack />
         <Report />
         <Comparison />
         <Niches />
