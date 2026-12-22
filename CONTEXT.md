@@ -1,7 +1,7 @@
 # Contexto consolidado — Kingbytes Network (dev)
 
 > Archivo maestro de contexto del repositorio `.dev`. Úsalo como referencia única para no perder el hilo del desarrollo de la landing. Última actualización: 2026-11-07.
-> ⚠️ El contexto de **negocio/marca/estrategia** vive en `../../Core Projects/C.C Kingbytes/CONTEXT.md` (fuente de verdad). Este archivo solo documenta la **implementación**.
+> ⚠️ El contexto de **negocio/marca/estrategia** vive en `../CONTEXT.md` (fuente de verdad). Este archivo solo documenta la **implementación**.
 
 ## 1. Qué es este repositorio
 
@@ -40,7 +40,7 @@ Landing de 1 página de **Kingbytes Network** (mensaje central: *"Tu empleado di
 - Logos oficiales: `imagotipo.webp` (ícono + wordmark) e `isotipo.webp` (solo ícono).
 - **Variantes blancas** (`*-white.webp`) para fondo oscuro: regla de marca = logo en blanco sobre oscuro. Se eligen automáticamente según el tema resuelto.
 - Paleta: navy `#0B1F3A`, teal `#14B8A6`, verde `#16A64A`, oro `#B8860B`, fondo claro `#F8FAFC`, fondo oscuro `#0F172A`.
-- Detalle: ver `../../Core Projects/C.C Kingbytes/02-branding/brand-guidelines.md`.
+- Detalle: ver `../02-branding/brand-guidelines.md`.
 
 ## 5. Modo oscuro (nativo)
 
@@ -93,8 +93,8 @@ git push         # trigger deploy automático
 
 ## 10. Documentos clave
 
-- Negocio/estrategia: `../../Core Projects/C.C Kingbytes/CONTEXT.md`
-- Marca/diseño: `../../Core Projects/C.C Kingbytes/02-branding/brand-guidelines.md`
-- Precios: `../../Core Projects/C.C Kingbytes/03-business-model/pricing.md`
-- Producto P1: `../../Core Projects/C.C Kingbytes/03-business-model/products/product-1-clinics-whatsapp.md`
+- Negocio/estrategia: `../CONTEXT.md`
+- Marca/diseño: `../02-branding/brand-guidelines.md`
+- Precios: `../03-business-model/pricing.md`
+- Producto P1: `../03-business-model/products/product-1-clinics-whatsapp.md`
 - README del repo: `./README.md`

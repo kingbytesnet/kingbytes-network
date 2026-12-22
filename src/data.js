@@ -1,5 +1,5 @@
 // Contenido y enlaces de la landing. Fuente de verdad del copy:
-// Core Projects/C.C Kingbytes (decisiones-2026-11-30.md, pricing.md, brand-guidelines.md, oferta-piloto.md).
+// C.C Kingbytes (decisiones-2026-11-30.md, pricing.md, brand-guidelines.md, oferta-piloto.md).
 // Trato de "usted", mercado Colombia, precios en COP con IVA incluido.
 // REPORT es un ejemplo ilustrativo (no son resultados reales) hasta tener datos de pilotos.
 

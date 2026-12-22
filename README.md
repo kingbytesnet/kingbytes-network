@@ -1,7 +1,7 @@
 # Kingbytes Network — Landing (dev)
 
 Landing de 1 página de **Kingbytes Network** hecha en **React + Vite**, basada en la
-guía de marca v1.0 (`../CoreProjects/Kingbytes.Core/02-branding/brand-guidelines.md`).
+guía de marca v1.0 (`../02-branding/brand-guidelines.md`).
 
 ## Stack
 
@@ -59,7 +59,7 @@ npm run preview    # sirve el build
 
 ## Fuentes de verdad (no duplicar acá)
 
-- Contexto: `../CoreProjects/Kingbytes.Core/CONTEXT.md`
-- Marca: `../CoreProjects/Kingbytes.Core/02-branding/brand-guidelines.md`
-- Precios/planes: `../CoreProjects/Kingbytes.Core/03-business-model/pricing.md`
-- Producto P1: `../CoreProjects/Kingbytes.Core/03-business-model/products/product-1-clinics-whatsapp.md`
+- Contexto: `../CONTEXT.md`
+- Marca: `../02-branding/brand-guidelines.md`
+- Precios/planes: `../03-business-model/pricing.md`
+- Producto P1: `../03-business-model/products/product-1-clinics-whatsapp.md`
