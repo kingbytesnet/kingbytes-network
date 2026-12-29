@@ -45,7 +45,7 @@ npm run preview    # sirve el build
 
 ## Despliegue
 
-- **Producción:** https://kingbytesnet.github.io/kingbytes-network/
+- **Producción:** https://kingbytesnet.com/
 - Repo: https://github.com/kingbytesnet/kingbytes-network
 - GitHub Pages con deploy automático vía Actions (`.github/workflows/deploy.yml`):
   cada `git push` a `main` rebuilda y publica solo.

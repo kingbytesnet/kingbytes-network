@@ -8,7 +8,7 @@
 Landing de 1 página de **Kingbytes Network** (mensaje central: *"Tu empleado digital que no duerme"*). Es el sitio de marketing que presenta la propuesta de valor y convierte por WhatsApp.
 
 - **Repo:** `github.com/kingbytesnet/kingbytes-network`
-- **URL producción:** https://kingbytesnet.github.io/kingbytes-network/
+- **URL producción:** https://kingbytesnet.com/
 - **Email de cuenta GitHub:** thekingbytes@gmail.com
 
 ## 2. Stack técnico
